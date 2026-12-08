@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact and quote | Sin Aik Hardware 振益五金</title>
+  <meta name="description" content="Request a quote from Sin Aik Hardware: head office at No. 44 Jalan Intan, Batu 3½, Off Jalan Sg. Besi, Kuala Lumpur (+60 14-752 9999) and Balakong branch at Lot 34549, Jalan KPB 2 (+60 12-313 4333). Monday to Friday 8:30am–5:30pm, Saturday 8:30am–1pm.">
+  <meta name="theme-color" content="#D0000E">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261207i">
+</head>
+<body data-page="contact" data-no-touch>
+  <main id="main">
+    <section class="hero hx">
+      <div class="hero__img"><img src="assets/img/long-steel-3.jpg" alt="Hollow bars and pipes in the yard"></div>
+      <div class="wrap hx__in">
+        <div>
+          <h1><span data-i18n="contact.h1"></span><br><em data-i18n="contact.h1b"></em></h1>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap contact-grid">
+        <form class="form" id="quote-form" novalidate>
+          <h2 class="h-lg" id="quote" data-i18n="form.h"></h2>
+          <p class="muted" data-i18n="form.note"></p>
+          <div class="form__row">
+            <div class="field"><label for="f-name" data-i18n="form.name"></label><input id="f-name" name="name" required autocomplete="name"></div>
+            <div class="field"><label for="f-company" data-i18n="form.company"></label><input id="f-company" name="company" autocomplete="organization"></div>
+          </div>
+          <div class="form__row">
+            <div class="field"><label for="f-product" data-i18n="form.product"></label><select id="f-product" name="product" required></select></div>
+            <div class="field"><label for="f-qty" data-i18n="form.qty"></label><input id="f-qty" name="quantity" data-i18n-ph="form.qtyPh"></div>
+          </div>
+          <div class="field"><label for="f-size" data-i18n="form.size"></label><input id="f-size" name="size" required data-i18n-ph="form.sizePh"></div>
+          <div class="field"><label for="f-cut" data-i18n="form.cut"></label><select id="f-cut" name="cutting"></select></div>
+          <div class="field"><label for="f-notes" data-i18n="form.notes"></label><textarea id="f-notes" name="notes" data-i18n-ph="form.notesPh"></textarea></div>
+          <div class="field"><fieldset><legend data-i18n="form.store"></legend><div class="choices" data-store-choices></div></fieldset></div>
+          <p class="form__error" role="alert" hidden></p>
+          <button class="btn btn--wa" type="submit"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="form.send"></span></button>
+          <small data-i18n="form.small"></small>
+        </form>
+        <div data-stores></div>
+      </div>
+    </section>
+  </main>
+  <script src="assets/js/i18n.js?v=20261207i"></script>
+  <script src="assets/js/products.js?v=20261207i"></script>
+  <script src="assets/js/site.js?v=20261207i"></script>
+</body>
+</html>
