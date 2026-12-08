@@ -1,0 +1,1287 @@
+/* Sin Aik Hardware — stylesheet (bright theme)
+   - Layout follows the Cut2Size structure the owner picked: thin top bar, white header,
+     photo hero with a dark centred text box, round-photo feature columns, round product row,
+     rounded photo-and-text blocks. White and light-grey sections throughout.
+   - Photos have rounded corners and sit inside the page margins (hero photos run full width).
+   - Logo red is used for the logo, top bar and primary buttons; text is near-black on white.
+   - Poppins + Noto Sans SC. */
+
+:root {
+  --white: #FFFFFF;
+  --plate-100: #F5F5F3;   /* light sections */
+  --plate-200: #ECEDEA;   /* cards on light sections, borders */
+  --line: #E1E3E0;
+  --photo-bg: #F0F0EE;    /* flat backdrop of the product photos */
+  --ink: #171B1E;
+  --ink-2: #3A4249;
+  --muted: #5F676E;
+  --red: #FF0000;         /* logo red: logo + icons */
+  --red-ui: #D0000E;      /* buttons, links, top bar (5.6:1 with white) */
+  --red-ui-hover: #AE000B;
+  --wa: #1FAF54;
+  --focus: #FFB800;
+
+  --f: 'Poppins', 'Noto Sans SC', system-ui, sans-serif;
+  --f-zh: 'Noto Sans SC', 'Poppins', system-ui, sans-serif;
+  --wrap: 1440px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --sec: clamp(64px, 8vw, 112px);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --header: 84px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --shadow: 0 18px 44px rgba(23, 27, 30, .10);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 16px); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--white); color: var(--ink); font: 400 16px/1.7 var(--f); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+html[data-lang="zh"] body { font-family: var(--f-zh); line-height: 1.8; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.skip { position: absolute; left: 16px; top: -60px; z-index: 200; background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 8px; }
+.skip:focus { top: 12px; }
+.wrap { width: 100%; max-width: calc(var(--wrap) + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* ---------- Type ---------- */
+h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+html[data-lang="zh"] :is(h1, h2, h3, h4) { letter-spacing: 0; line-height: 1.3; }
+.h-hero { font-size: clamp(36px, 5.2vw, 64px); line-height: 1.08; letter-spacing: -0.03em; }
+.h-xl { font-size: clamp(30px, 3.8vw, 48px); }
+.h-lg { font-size: clamp(26px, 3vw, 38px); }
+.h-md { font-size: clamp(20px, 2vw, 26px); }
+p { margin: 0 0 1em; max-width: 66ch; }
+.lead { font-size: clamp(17px, 1.35vw, 19px); line-height: 1.65; color: var(--ink-2); }
+.label { display: block; font-size: clamp(18px, 1.6vw, 22px); font-weight: 600; color: var(--red-ui); margin-bottom: 14px; }
+.muted { color: var(--muted); }
+.nowrap { white-space: nowrap; }
+.center { text-align: center; }
+.center p { margin-left: auto; margin-right: auto; }
+
+/* ---------- Buttons (pills) ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 26px; border: 2px solid transparent; border-radius: 999px; font-weight: 600; font-size: 15px; line-height: 1; text-decoration: none; white-space: nowrap; transition: background-color .18s, color .18s, border-color .18s, transform .12s; touch-action: manipulation; }
+.btn:active { transform: scale(.98); }
+.btn--sm { min-height: 40px; padding: 0 18px; font-size: 14px; }
+.btn--red { background: var(--red-ui); color: #fff; }
+.btn--red:hover { background: var(--red-ui-hover); }
+.btn--dark { background: var(--ink); color: #fff; }
+.btn--dark:hover { background: #000; }
+.btn--white { background: #fff; color: var(--ink); }
+.btn--white:hover { background: var(--plate-200); }
+.btn--line { border-color: currentColor; background: transparent; }
+.btn--line:hover { background: rgba(127, 127, 127, .12); }
+.btn--wa { background: var(--wa); color: #fff; }
+.btn--wa:hover { background: #17924A; }
+.ico { width: 20px; height: 20px; flex: none; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.center .btn-row { justify-content: center; }
+.link { font-weight: 600; color: var(--red-ui); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.link:hover { color: var(--red-ui-hover); }
+
+/* ---------- Header ---------- */
+/* Header sits transparent on top of the hero photo (white text); once the page scrolls it
+   becomes a fixed white bar with dark text. Pages without a hero (product pages) start solid. */
+.site-header { position: absolute; top: 0; left: 0; right: 0; z-index: 50; color: #fff; border-bottom: 1px solid transparent; transition: background-color .2s, box-shadow .2s; }
+.site-header .nav a { color: rgba(255, 255, 255, .88); }
+.site-header .nav a:hover, .site-header .nav a[aria-current="page"] { color: #fff; }
+.site-header.is-scrolled, body.menu-open .site-header, body[data-solid-header] .site-header { color: var(--ink); background: #fff; border-bottom-color: var(--line); }
+.site-header.is-scrolled { position: fixed; top: 0; box-shadow: 0 6px 24px rgba(23, 27, 30, .08); }
+:is(.site-header.is-scrolled, body.menu-open .site-header, body[data-solid-header] .site-header) .nav a { color: var(--ink-2); }
+:is(.site-header.is-scrolled, body.menu-open .site-header, body[data-solid-header] .site-header) .nav a:is(:hover, [aria-current="page"]) { color: var(--ink); }
+body[data-solid-header] .site-header:not(.is-scrolled) { position: relative; top: 0; }
+.site-header__in { display: flex; align-items: center; gap: 28px; height: var(--header); }
+.brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; flex: none; }
+.brand img { width: 46px; height: auto; }
+.brand__text { display: flex; flex-direction: column; line-height: 1.1; }
+.brand__text b { font-size: 19px; font-weight: 700; letter-spacing: 0.01em; text-transform: uppercase; }
+.brand__text small { font: 700 19px/1.3 var(--f-zh); letter-spacing: .3em; opacity: .8; margin-top: 3px; }
+.nav { display: flex; align-items: center; justify-content: center; gap: clamp(18px, 2.4vw, 36px); margin: 0 auto; }
+.nav a { position: relative; padding: 30px 0; font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.nav a[aria-current="page"]::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--red-ui); }
+.header-actions { display: flex; align-items: center; gap: 14px; }
+.lang { display: flex; gap: 2px; }
+.lang:empty { display: none; }
+.lang button { background: none; border: 0; padding: 6px 8px; font-size: 14px; font-weight: 600; opacity: .55; min-width: 36px; min-height: 36px; }
+.lang button[aria-pressed="true"] { opacity: 1; box-shadow: inset 0 -2px 0 currentColor; }
+.menu-btn { display: none; width: 44px; height: 44px; background: none; border: 0; position: relative; }
+.menu-btn span { position: absolute; left: 11px; right: 11px; height: 2px; background: currentColor; transition: transform .2s var(--ease); }
+.menu-btn span:first-child { top: 17px; } .menu-btn span:last-child { top: 25px; }
+.menu-btn[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+.mnav { border-top: 1px solid var(--line); padding: 8px 0 24px; background: #fff; color: var(--ink); }
+.mnav nav { display: flex; flex-direction: column; }
+.mnav a { font-size: 20px; font-weight: 600; text-decoration: none; padding: 14px 0; border-bottom: 1px solid var(--line); }
+
+/* ---------- Hero: full-width photo, dark centred text box ---------- */
+.hero { position: relative; display: grid; place-items: center; min-height: min(84svh, 780px); padding: calc(var(--header) + 48px) 0 56px; background: #2A3036; overflow: hidden; }
+.hero--page { min-height: min(62svh, 560px); }
+.hero__img { position: absolute; inset: 0; }
+.hero__img img { width: 100%; height: 100%; object-fit: cover; }
+.hero__img::after { content: ''; position: absolute; inset: 0 0 auto; height: 220px; background: linear-gradient(180deg, rgba(15, 18, 21, .62), rgba(15, 18, 21, 0)); }
+.hero .wrap { position: relative; z-index: 1; display: flex; justify-content: flex-start; }
+/* Text panel with a red offset outline, like the extruded edge of the SA logo */
+.hero__box { position: relative; max-width: 640px; background: rgba(21, 25, 28, .9); color: #fff; border-radius: var(--radius); padding: clamp(28px, 4vw, 48px) clamp(24px, 4vw, 48px); text-align: left; }
+.hero__box::after { content: ''; position: absolute; inset: 0; z-index: -1; border: 2px solid var(--red); border-radius: var(--radius); transform: translate(12px, 12px); }
+.hero__box .label { color: #FF7A80; }
+.hero__box h1 { margin-bottom: 16px; }
+.hero__box .lead { color: #D9DDE0; margin: 0; }
+.hero__note { display: flex; align-items: center; gap: 8px; margin: 20px 0 0; font-size: 14px; color: #C9CED2; }
+.hero__note::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; flex: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero--home .hero__img img { animation: settle 1.8s var(--ease) both; }
+  .hero--home .hero__box { animation: rise .8s .1s var(--ease) both; }
+}
+@keyframes settle { from { transform: scale(1.05); } to { transform: none; } }
+@keyframes rise { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---------- Sections ---------- */
+.section { padding: var(--sec) 0; }
+.section--plate { background: var(--plate-100); }
+.sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px; margin-bottom: clamp(28px, 4vw, 48px); }
+.sec-head > div { max-width: 720px; }
+.sec-head p { margin: 14px 0 0; }
+.sec-head--center { justify-content: center; text-align: center; }
+.sec-head--center p { margin-left: auto; margin-right: auto; }
+
+/* ---------- Home: intro (two columns) ---------- */
+.intro2 { display: grid; grid-template-columns: 6fr 5fr; gap: clamp(28px, 5vw, 80px); align-items: start; }
+.intro2 .badges { justify-content: flex-start; }
+.steps.steps--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.steps--3 li { background: #fff; }
+.steps li .ico-step { width: 104px; margin: -6px 0 14px; }
+
+/* ---------- Home: intro ---------- */
+.intro { max-width: 820px; margin: 0 auto; text-align: center; }
+.intro h2 { margin-bottom: 18px; }
+.intro p { margin-left: auto; margin-right: auto; }
+.badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 24px 0 0; list-style: none; padding: 0; }
+.badges li { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: var(--plate-100); font-size: 14px; font-weight: 600; }
+.badges li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--red-ui); }
+
+/* ---------- Features: round photos ---------- */
+.features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px); text-align: center; }
+.feature { display: flex; flex-direction: column; align-items: center; }
+.feature__img { width: clamp(150px, 15vw, 196px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; margin-bottom: 26px; box-shadow: 0 0 0 8px #fff, 0 0 0 9px var(--line); }
+.feature__img img { width: 100%; height: 100%; object-fit: cover; }
+.feature h3 { font-size: clamp(22px, 2vw, 26px); margin-bottom: 10px; }
+.feature p { color: var(--muted); font-size: 15px; max-width: 34ch; }
+.feature .btn { margin-top: auto; }
+
+/* ---------- Round product row ---------- */
+.circles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px 16px; }
+.circle { display: flex; flex-direction: column; align-items: center; gap: 14px; text-decoration: none; text-align: center; }
+.circle__img { width: 100%; max-width: 168px; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--photo-bg); transition: transform .25s var(--ease), box-shadow .25s; }
+.circle__img img { width: 100%; height: 100%; object-fit: cover; }
+.circle b { font-size: 16px; font-weight: 600; line-height: 1.3; }
+.circle:hover .circle__img { transform: translateY(-4px); box-shadow: var(--shadow); }
+.circle:hover b { color: var(--red-ui); }
+
+/* ---------- Photo-and-text split (rounded photo) ---------- */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+.split--rev .split__img { order: 2; }
+.split__img { display: flex; justify-content: center; }
+.split__img img { width: 100%; max-width: 520px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); }
+.split h2 { margin-bottom: 18px; }
+.ticks { list-style: none; margin: 22px 0 0; padding: 0; }
+.ticks li { position: relative; padding: 11px 0 11px 32px; border-bottom: 1px solid var(--line); font-weight: 500; }
+.ticks li::before { content: ''; position: absolute; left: 2px; top: 19px; width: 13px; height: 7px; border-left: 2.5px solid var(--red-ui); border-bottom: 2.5px solid var(--red-ui); transform: rotate(-45deg); }
+
+/* ---------- Cutting method cards ---------- */
+.methods { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.method { display: flex; flex-direction: column; background: #fff; border-radius: var(--radius); overflow: hidden; text-decoration: none; box-shadow: 0 0 0 1px var(--line); transition: box-shadow .2s, transform .2s var(--ease); }
+.method__img { aspect-ratio: 3 / 4; overflow: hidden; }
+.method__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.method__body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.method h3 { font-size: 19px; }
+.method p { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 0; }
+.method .method__cap { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); color: var(--ink); }
+.method:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+.method:hover img { transform: scale(1.04); }
+
+/* ---------- Product cards ---------- */
+.sa-icon { width: 100%; height: auto; overflow: visible; }
+.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.pcard { display: flex; flex-direction: column; background: var(--plate-100); border-radius: var(--radius); text-decoration: none; padding: 26px 22px 22px; min-height: 250px; transition: box-shadow .2s, transform .2s var(--ease); }
+.section--plate .pcard { background: #fff; }
+.pcard__icon { display: flex; align-items: center; justify-content: center; height: 116px; margin: 4px 0 18px; }
+.pcard__icon .sa-icon { width: auto; max-width: 88%; max-height: 100%; }
+.pcard__body { margin-top: auto; display: flex; flex-direction: column; gap: 4px; }
+.pcard__body b { font-size: 16px; font-weight: 600; line-height: 1.3; }
+.pill { font-size: 13px; font-weight: 500; color: var(--muted); }
+.pcard:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+.ppgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
+.ppcard { display: flex; flex-direction: column; background: #fff; border-radius: var(--radius); overflow: hidden; text-decoration: none; box-shadow: 0 0 0 1px var(--line); transition: box-shadow .2s, transform .2s var(--ease); }
+.ppcard__img { display: block; aspect-ratio: 1; overflow: hidden; background: var(--photo-bg); }
+.ppcard__img img { width: 100%; height: 100%; object-fit: contain; transition: transform .5s var(--ease); }
+.ppcard__body { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 14px 20px; text-align: center; }
+.ppcard__body b { font-size: 16px; font-weight: 600; line-height: 1.3; }
+.ppcard:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+.ppcard:hover img { transform: scale(1.04); }
+
+/* Shop by shape strip */
+.shapes { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 28px 12px; }
+.shape { display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none; text-align: center; padding: 8px 4px; }
+.shape__icon { display: flex; align-items: center; justify-content: center; height: 84px; width: 100%; transition: transform .2s var(--ease); }
+.shape__icon .sa-icon { max-height: 100%; max-width: 120px; width: auto; }
+.shape__name { font-size: 14px; font-weight: 500; line-height: 1.35; }
+.shape:hover .shape__icon { transform: translateY(-4px); }
+.shape:hover .shape__name { color: var(--red-ui); }
+
+/* ---------- Why choose us ---------- */
+.why { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.why > div { background: #fff; border-radius: var(--radius); padding: 28px 24px; }
+.why__ico { width: 44px; height: 44px; color: var(--red-ui); margin-bottom: 16px; }
+.why h3 { font-size: 18px; margin-bottom: 8px; }
+.why p { font-size: 15px; color: var(--muted); margin: 0; }
+
+/* ---------- Get in touch (shared, light) ---------- */
+.touch { background: var(--plate-100); padding: var(--sec) 0; }
+.touch__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 48px; margin-bottom: 40px; }
+.touch__head > div { max-width: 640px; }
+.touch__head p { margin: 14px 0 0; }
+.touch__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.touch__col { background: #fff; border-radius: var(--radius); padding: 28px; }
+.touch__col h3 { font-size: 21px; margin-bottom: 2px; }
+.touch__area { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+.touch dl { margin: 0 0 18px; }
+.touch dl div { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.touch dt { font-size: 13px; color: var(--muted); }
+.touch dd { margin: 2px 0 0; font-size: 15px; }
+.touch dd a { text-decoration: none; }
+.touch dd a:hover { color: var(--red-ui); text-decoration: underline; }
+.hours { margin: 0; }
+.hours div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.hours dt { color: var(--muted); font-size: 15px; }
+.hours dd { margin: 0; text-align: right; font-weight: 500; }
+.open-status { display: inline-flex; align-items: center; gap: 8px; margin: 16px 0 0; font-size: 14px; font-weight: 600; }
+.open-status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.open-status.is-open { color: #12823F; }
+.open-status.is-closed { color: var(--muted); }
+
+/* ---------- Footer (light) ---------- */
+.site-footer { background: #fff; color: var(--muted); font-size: 14px; }
+.footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 32px; padding-top: 48px; padding-bottom: 36px; }
+.footer-brand .brand { color: var(--ink); }
+.footer-brand p { margin: 14px 0 0; max-width: 36ch; }
+.site-footer h4 { font-size: 14px; color: var(--ink); margin-bottom: 12px; }
+.footer-links { list-style: none; margin: 0; padding: 0; }
+.footer-links li { margin-bottom: 6px; }
+.footer-links a { text-decoration: none; }
+.footer-links a:hover { color: var(--red-ui); text-decoration: underline; }
+.footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 18px; padding-bottom: 26px; }
+
+/* ---------- WhatsApp ---------- */
+.wa-fab { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 60; width: 58px; height: 58px; border-radius: 50%; border: 0; background: var(--wa); color: #fff; display: grid; place-items: center; box-shadow: 0 6px 20px rgba(0, 0, 0, .22); }
+.wa-fab svg { width: 30px; height: 30px; }
+.wa-dialog { width: min(480px, calc(100vw - 32px)); border: 0; border-radius: var(--radius); padding: 32px; background: #fff; color: var(--ink); box-shadow: 0 30px 80px rgba(0, 0, 0, .3); }
+.wa-dialog::backdrop { background: rgba(21, 25, 28, .5); }
+.wa-dialog h2 { font-size: 24px; margin-bottom: 8px; padding-right: 40px; }
+.wa-dialog__close { position: absolute; top: 12px; right: 12px; }
+.wa-dialog__close button { width: 44px; height: 44px; border: 0; background: none; font-size: 28px; line-height: 1; border-radius: 50%; }
+.wa-dialog__close button:hover { background: var(--plate-100); }
+.wa-dialog__opts { display: grid; gap: 10px; margin-top: 20px; }
+.wa-opt { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border: 1.5px solid var(--line); border-radius: var(--radius-sm); text-decoration: none; }
+.wa-opt:hover { border-color: var(--wa); }
+.wa-opt .ico { color: var(--wa); width: 26px; height: 26px; }
+.wa-opt span { display: flex; flex-direction: column; line-height: 1.45; }
+.wa-opt b { font-size: 16px; }
+.wa-opt small { color: var(--muted); font-size: 14px; }
+
+/* ---------- Products page ---------- */
+.filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 24px; }
+.filter button { min-height: 42px; padding: 0 18px; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, .5); background: transparent; color: #fff; font-weight: 600; font-size: 14px; }
+.filter button span { opacity: .65; font-weight: 500; margin-left: 4px; }
+.filter button[aria-pressed="true"] { background: #fff; color: var(--ink); border-color: #fff; }
+.cat-block + .cat-block { margin-top: clamp(48px, 6vw, 80px); }
+.cat-block__head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; }
+.cat-block__head h2 { font-size: clamp(24px, 2.6vw, 32px); }
+.cat-block__count { font-weight: 600; color: var(--muted); }
+.notfound { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 48px; background: #fff; border-radius: var(--radius); padding: clamp(28px, 4vw, 48px); margin-top: clamp(56px, 7vw, 96px); box-shadow: 0 0 0 1px var(--line); }
+.notfound h2 { margin-bottom: 8px; }
+.notfound p { color: var(--muted); margin: 0; }
+
+/* ---------- Product detail ---------- */
+.pd { padding: clamp(28px, 4vw, 48px) 0 var(--sec); }
+.pd__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+.pd__media { position: sticky; top: calc(var(--header) + 20px); }
+.pd__main { border-radius: var(--radius); overflow: hidden; background: var(--photo-bg); aspect-ratio: 4 / 5; }
+.pd__main img { width: 100%; height: 100%; object-fit: contain; }
+.pd__thumbs { display: flex; gap: 10px; margin-top: 12px; }
+.pd__thumbs button { width: 84px; height: 84px; padding: 0; border: 2px solid transparent; border-radius: var(--radius-sm); background: var(--photo-bg); overflow: hidden; }
+.pd__thumbs button[aria-pressed="true"] { border-color: var(--red-ui); }
+.pd__thumbs img { width: 100%; height: 100%; object-fit: contain; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; color: var(--muted); margin-bottom: 22px; }
+.crumbs a { color: var(--ink); }
+.pd__icon { width: 110px; margin-bottom: 16px; }
+.pd__info h1 { font-size: clamp(32px, 3.6vw, 48px); }
+.pd__alt { color: var(--muted); font-size: 17px; margin: 8px 0 26px; }
+.pd__sub { font-size: 14px; font-weight: 600; color: var(--muted); margin: 0 0 8px; }
+.pd__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.measure__in { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+.measure__in h2 { margin-bottom: 16px; }
+.measure__fig { margin: 0; background: #fff; border-radius: var(--radius); padding: clamp(16px, 3vw, 32px); }
+.sa-measure { width: 100%; height: auto; max-height: 440px; display: block; }
+.m-label { font: 600 15px var(--f); fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+html[data-lang="zh"] .m-label { font-family: var(--f-zh); }
+
+/* ---------- Services ---------- */
+.svc { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; padding: clamp(40px, 5vw, 64px) 0; }
+.svc + .svc { border-top: 1px solid var(--line); }
+.svc:nth-of-type(even) .svc__img { order: 2; }
+.svc__img { display: flex; justify-content: center; }
+.svc__img img { width: 100%; max-width: 460px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius); }
+.svc h2 { font-size: clamp(28px, 3vw, 40px); margin-bottom: 18px; }
+.svc p { color: var(--ink-2); }
+.svc__spec { margin: 24px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.svc__spec div { background: var(--plate-100); border-radius: var(--radius-sm); padding: 16px 18px; }
+.svc__spec dt { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+.svc__spec dd { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.3; }
+.svc__spec dd small { display: block; font-size: 13px; font-weight: 500; color: var(--muted); }
+.guide { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.guide__col { background: #fff; border-radius: var(--radius); padding: 28px 24px; }
+.guide__icon { width: 96px; margin-bottom: 16px; }
+.guide__col h3 { font-size: 19px; margin-bottom: 10px; }
+.guide__col p { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+.guide__col ul { margin: 0; padding-left: 1.1em; font-size: 15px; }
+.guide__col li { margin-bottom: 6px; }
+.guide__col li::marker { color: var(--red-ui); }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; counter-reset: step; list-style: none; margin: 0; padding: 0; }
+.steps li { counter-increment: step; background: var(--plate-100); border-radius: var(--radius); padding: 28px 24px; }
+.steps li::before { content: counter(step); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--red-ui); color: #fff; font-size: 18px; font-weight: 700; margin-bottom: 16px; }
+.steps h3 { font-size: 19px; margin-bottom: 6px; }
+.steps p { color: var(--muted); font-size: 15px; margin: 0; }
+.gallery { columns: 4 220px; column-gap: 16px; margin-top: clamp(40px, 5vw, 64px); }
+.gallery img { width: 100%; height: auto; border-radius: var(--radius); margin-bottom: 16px; break-inside: avoid; }
+
+/* ---------- Contact ---------- */
+.contact-grid { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(28px, 4vw, 56px); align-items: start; }
+.form { background: var(--plate-100); border-radius: var(--radius); padding: clamp(24px, 4vw, 44px); }
+.form h2 { margin-bottom: 8px; }
+.form .muted { font-size: 15px; }
+.form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field { margin-top: 18px; }
+.field label, .field legend { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.field input, .field select, .field textarea { width: 100%; min-height: 50px; padding: 12px 14px; border: 1.5px solid #D2D5D1; background: #fff; border-radius: var(--radius-sm); font-size: 16px; }
+.field textarea { min-height: 110px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(255, 184, 0, .45); }
+.field fieldset { border: 0; padding: 0; margin: 0; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.choices label { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 14px; border: 1.5px solid #D2D5D1; border-radius: var(--radius-sm); background: #fff; font-weight: 500; cursor: pointer; margin: 0; }
+.choices input { width: 18px; height: 18px; min-height: 0; accent-color: var(--red-ui); }
+.choices label:has(input:checked) { border-color: var(--ink); }
+.form__error { color: var(--red-ui); font-weight: 600; font-size: 14px; margin: 14px 0 0; }
+.form .btn { margin-top: 24px; width: 100%; }
+.form small { display: block; margin-top: 12px; color: var(--muted); font-size: 13px; text-align: center; }
+.store { background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: 0 0 0 1px var(--line); margin-bottom: 20px; }
+.store__map { position: relative; aspect-ratio: 16 / 9; background: var(--plate-200); }
+.store__map iframe { position: relative; z-index: 1; width: 100%; height: 100%; border: 0; display: block; }
+.store__mapfallback { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 600; color: var(--ink); text-decoration: underline; }
+.store__body { padding: 24px 26px 26px; }
+.store h3 { font-size: 21px; }
+.store__area { color: var(--muted); font-size: 14px; margin: 2px 0 12px; }
+.store dl { margin: 0 0 18px; font-size: 15px; }
+.store dl div { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.store dt { font-size: 13px; color: var(--muted); }
+.store dd { margin: 0; }
+.store dd a { text-decoration: none; }
+.store__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.hours-box { background: var(--plate-100); border-radius: var(--radius); padding: 24px 26px; }
+.hours-box h3 { font-size: 20px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1180px) {
+  .nav a[data-nav="home"] { display: none; }
+}
+@media (max-width: 1100px) {
+  .methods, .why, .guide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .circles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .touch__grid { grid-template-columns: 1fr 1fr; }
+  .touch__col:nth-child(3) { grid-column: 1 / -1; }
+}
+@media (max-width: 1000px) {
+  .header-actions .btn { display: none; }
+  .nav { gap: 20px; }
+  .nav a { font-size: 14px; }
+}
+@media (max-width: 860px) {
+  .features, .intro2, .steps.steps--3 { grid-template-columns: minmax(0, 1fr); }
+  .split, .svc, .pd__grid, .contact-grid, .measure__in { grid-template-columns: minmax(0, 1fr); }
+  .split--rev .split__img, .svc:nth-of-type(even) .svc__img { order: 0; }
+  .pd__media { position: static; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .gallery { columns: 2; }
+}
+@media (max-width: 760px) {
+  .nav { display: none; }
+  .menu-btn { display: block; }
+  .header-actions { margin-left: auto; }
+}
+@media (max-width: 620px) {
+  :root { --header: 68px; }
+  .site-header__in { gap: 10px; }
+  .brand img { width: 38px; }
+  .brand__text b, .brand__text small { font-size: 16px; }
+  .hero, .hero--page { min-height: 460px; padding: calc(var(--header) + 24px) 0 28px; }
+  .hero__box { padding: 26px 20px; }
+  .circles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .methods, .why, .guide, .steps, .touch__grid { grid-template-columns: minmax(0, 1fr); }
+  .touch__col:nth-child(3) { grid-column: auto; }
+  .pgrid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pcard { min-height: 200px; padding: 18px 12px 16px; }
+  .pcard__icon { height: 84px; }
+  .pcard__body b { font-size: 14px; }
+  .shapes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 6px; }
+  .shape__icon { height: 60px; }
+  .shape__name { font-size: 12px; }
+  .ppgrid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ppcard__body { padding: 12px 8px 14px; }
+  .ppcard__body b { font-size: 14px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+  .svc__spec { grid-template-columns: minmax(0, 1fr); }
+  .form__row, .choices { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .choices { gap: 10px; }
+  .btn-row .btn { flex: 1 1 auto; }
+  .wa-dialog { padding: 24px; }
+}
+.why-sec .why > div { background: var(--plate-100); }
+.pgrid[data-products="featured"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* Hero boxes on every page: comfortable, easy-to-read sizes (owner's setting, set on Home) */
+.hero .hero__box { max-width: 580px; padding: clamp(24px, 3vw, 38px) clamp(22px, 3vw, 40px); }
+.hero .hero__box h1 { font-size: clamp(34px, 4vw, 54px); line-height: 1.08; letter-spacing: -0.03em; }
+.hero .hero__box .label { margin-bottom: 12px; }
+.hero .hero__box .lead { font-size: clamp(18px, 1.4vw, 20px); line-height: 1.55; }
+.hero .hero__box .btn { min-height: 50px; padding: 0 26px; font-size: 16px; }
+.hero .hero__note { font-size: 16px; margin-top: 18px; }
+/* Whole-photo hero (Home, Products): the photo is shown uncropped at full width, fades into
+   the white page below, and the text box is centred. Set --hero-ratio (height / width) per page. */
+.hero--whole { --hero-ratio: calc(768 / 1366); background: #fff; min-height: calc(100vw * var(--hero-ratio)); }
+.hero--whole .hero__img { bottom: auto; }
+.hero--whole .hero__img img { height: auto; object-fit: initial; display: block; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); }
+.hero--whole .wrap { justify-content: center; }
+.hero--whole .hero__box { text-align: center; }
+.hero--whole .hero__box .btn-row, .hero--whole .hero__note, .hero--whole .filter { justify-content: center; }
+.hero--plates { --hero-ratio: calc(1350 / 1800); }
+/* Section header whose button lines up with the middle of the heading (skips the label above it) */
+.sec-head--mid { align-items: center; }
+.sec-head--mid > .btn { margin-top: calc(clamp(18px, 1.6vw, 22px) * 1.7 + 14px); }
+@media (max-width: 760px) { .sec-head--mid > .btn { margin-top: 0; } }
+/* Green-dot note inside a step (same dot as the hero's "order before noon" note) */
+.steps p.step-note { display: flex; align-items: baseline; gap: 8px; margin-top: 12px; font-size: 14px; font-weight: 500; color: var(--ink); }
+.step-note::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; flex: none; transform: translateY(-1px); }
+/* Section header with no label: button lines up with the middle of the heading's first line */
+.sec-head--top { align-items: flex-start; }
+.sec-head--top > .btn { margin-top: max(0px, calc((1.15 * clamp(30px, 3.8vw, 48px) - 48px) / 2)); }
+/* (all red labels share one size, set on .label) */
+.steps p.step-more { margin-top: 8px; }
+/* White-outline button for dark boxes (home hero) */
+.btn--outline-light { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .7); }
+.btn--outline-light:hover { background: rgba(255, 255, 255, .12); border-color: #fff; }
+
+/* Home call to action: dark grey box with the hero's red offset outline */
+.section:not(.section--plate) + .section.cta { padding-top: 0; }
+.cta__panel { position: relative; z-index: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(24px, 4vw, 56px); align-items: center;
+  margin: 0 12px 12px 0; padding: clamp(32px, 5vw, 64px); border-radius: var(--radius); background: #15191C; color: #fff; }
+.cta__panel::after { content: ''; position: absolute; inset: 0; z-index: -1; border: 2px solid var(--red); border-radius: var(--radius); transform: translate(12px, 12px); }
+.cta__panel h2 { color: #fff; margin-bottom: 16px; }
+.cta__panel .lead { color: #DDE1E4; margin: 0; max-width: 46ch; }
+@media (max-width: 860px) { .cta__panel { grid-template-columns: minmax(0, 1fr); } .cta__panel .btn { justify-self: start; } }
+
+/* Enquire Now pop-up: each store with WhatsApp and Call */
+.enq { display: grid; gap: 12px; margin-top: 20px; }
+.enq__store { display: grid; gap: 2px; padding: 16px 18px; border: 1.5px solid var(--line); border-radius: var(--radius-sm); }
+.enq__store b { font-size: 16px; }
+.enq__store small { color: var(--muted); font-size: 14px; }
+.enq__btns { display: flex; gap: 10px; margin-top: 12px; }
+.enq__btns .btn { flex: 1; }
+.enq__btns .ico { width: 18px; height: 18px; }
+/* Desktop: keep the whole-photo hero shorter than the screen so the next section peeks in
+   (shows there's more below). The photo fills the capped height from the top; only the
+   faded bottom edge is trimmed. Phones keep the full, uncropped photo. */
+@media (min-width: 861px) {
+  .hero--whole { min-height: min(calc(100vw * var(--hero-ratio)), 80svh); }
+  .hero--whole .hero__img { bottom: 0; }
+  .hero--whole .hero__img img { height: 100%; object-fit: cover; object-position: center top; }
+}
+/* Hero note: keep the green dot attached to the start of the text, even when it wraps */
+.hero__note, .hero--whole .hero__note { display: block; }
+.hero__note::before { display: inline-block; margin-right: 8px; vertical-align: middle; transform: translateY(-1px); }
+/* Inner page heroes (About, Cutting Services, Contact): photo fades into the white page below, like Home */
+.hero--page { background: #fff; }
+.hero--page .hero__img img { -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); }
+/* Desktop: inner page heroes are the same height as the Home hero */
+@media (min-width: 861px) {
+  .hero--page:not(.hero--whole) { min-height: min(calc(100vw * 768 / 1366), 80svh); }
+}
+
+/* Footer: business hours column */
+.footer-grid { grid-template-columns: 1.6fr 1fr 1.3fr; }
+.footer-hours dl { margin: 0; display: grid; gap: 8px; font-size: 15px; }
+.footer-hours dl div { display: flex; justify-content: space-between; gap: 16px; }
+.footer-hours dt { color: var(--muted); }
+.footer-hours dd { margin: 0; font-weight: 600; white-space: nowrap; }
+@media (max-width: 1000px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 620px) { .footer-hours { grid-column: 1 / -1; } }
+main[data-product-detail] + .section.cta { padding-top: 0; }
+/* Hero boxes on every page: the red offset outline is drawn over the box (like the CTA box) */
+.hero__box { z-index: 0; }
+.h-red { color: var(--red-ui); }
+/* Cutting capacity rows: material on the left, size range on the right */
+.method__cap .cap-row { display: flex; justify-content: space-between; gap: 12px; }
+.method__cap .cap-row + .cap-row { margin-top: 4px; }
+/* Home "How to Order" steps: larger, easier-to-read text */
+.steps--3 li::before { width: 52px; height: 52px; font-size: 22px; margin-bottom: 18px; }
+.steps--3 h3 { font-size: clamp(21px, 1.8vw, 25px); margin-bottom: 10px; }
+.steps--3 p { font-size: clamp(17px, 1.3vw, 18px); line-height: 1.6; }
+.steps--3 p.step-note { font-size: 17px; }
+/* Home: Get in Touch headline red like the other home headlines; bigger "How to Order" label */
+.label.label--lg { font-size: clamp(24px, 2.2vw, 30px); margin-bottom: 16px; }
+/* Description text: 18px everywhere for comfortable reading (owner's setting).
+   Hero text keeps its own larger size; specs, notes, labels and small captions are left alone. */
+main p:not(.method__cap):not(.step-note):not(.hero__note):not(.label):not(.m-label):not(.form__error):not(.cta__panel .lead):not(.intro2 .lead),
+main .ticks li, main .guide li, .touch .lead { font-size: 18px; }
+.hero .hero__box .lead { font-size: clamp(18px, 1.4vw, 20px); }
+/* Badges, application tags and capacity spec lines: 18px too (owner's setting) */
+main .badges li, main .method__cap { font-size: 18px; }
+/* Spec details (product spec tables and lists, type cards, store and hours details): 18px (owner's setting) */
+main table th, main table td, main dl dt, main dl dd:not(.svc__spec dd), main .svc__spec dd small { font-size: 18px; }
+main .svc__spec dd { font-size: 22px; }
+main :is(.svc__spec, .store, .hours, .hours-box) dt,
+main :is(.store, .hours, .hours-box) dd { font-size: 18px; }
+/* Get in Touch headline on one line (computers); the text under it keeps a comfortable width */
+@media (min-width: 861px) {
+  .touch__head > div { max-width: none; }
+  .touch__head h2 { white-space: nowrap; }
+  .touch__head p { max-width: none; }
+}
+/* CTA description: 20px, one line on computers */
+.cta__panel .lead { font-size: 20px; max-width: none; }
+/* Home Steel Shapes cards: larger product names and grades */
+[data-products="featured"] .pcard__body b { font-size: 20px; }
+[data-products="featured"] .pcard__body .pill { font-size: 18px; }
+/* Home footer has no hours column (Get in Touch shows them), so use the original three columns */
+body:is([data-page="home"], [data-page="contact"]) .footer-grid { grid-template-columns: 1.6fr 1fr 1fr; }
+@media (max-width: 1000px) { body:is([data-page="home"], [data-page="contact"]) .footer-grid { grid-template-columns: 1fr 1fr; } }
+
+/* About: "Still not sure?" line under the steel explainers */
+main p.steeltip { margin: 28px 0 0; font-size: 20px; }
+.steeltip b { color: var(--red-ui); }
+
+/* ===== Home page sizes applied to every page (owner's setting) ===== */
+/* Section red labels (not in hero boxes or round bar type cards): 30px */
+main section:not(.hero) .label:not(.x .y) { font-size: clamp(24px, 2.2vw, 30px); margin-bottom: 16px; }
+/* Section headlines: same as Home (48px on a laptop) */
+main section:not(.hero) h2.h-lg { font-size: clamp(30px, 3.8vw, 48px); }
+/* Card titles */
+.why h3 { font-size: clamp(19px, 1.6vw, 21px); }
+/* Product names and grades on every product card */
+main .pcard__body b, main .ppcard__body b { font-size: 20px; }
+main .pcard__body .pill, main .ppcard__body .pill { font-size: 18px; }
+/* "Find it by shape" names */
+main .shape__name { font-size: 18px; }
+/* Home Get in Touch: store and hours details at 18px, like the Contact page */
+.touch dt, .touch dd, .touch .touch__area, .touch dd a, .touch .hours dt, .touch .hours dd { font-size: 18px; }
+.touch .open-status, .touch .link { font-size: 18px; }
+
+/* Home intro text: 25px (owner's setting) */
+.intro2 .lead { font-size: clamp(20px, 1.8vw, 25px); line-height: 1.55; }
+
+/* Home intro: two paragraphs and a stats row (replaces the pill badges) */
+.intro2 .lead + .lead { margin-top: 18px; }
+.stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: clamp(28px, 4vw, 48px); padding-top: clamp(28px, 4vw, 48px); border-top: 1px solid var(--line); }
+.stats__num { display: block; font-size: clamp(36px, 3.6vw, 48px); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; color: var(--red-ui); margin-bottom: 14px; }
+.stats__t { display: block; font-size: clamp(20px, 1.8vw, 24px); font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.stats__p { display: block; font-size: 18px; color: var(--muted); }
+
+/* ===== Home hero (owner's choice, Nov 2026): no box; centred two-line headline straight on the
+   pipes photo, which is darkest behind the text and fades to white at the bottom ===== */
+.hero.hx { display: block; min-height: 0; padding: 0; background: #fff; }
+.hx .hero__img img { object-position: center top; -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%); mask-image: linear-gradient(180deg, #000 62%, transparent 100%); }
+.hx .hero__img::after { inset: 0; height: auto; background: radial-gradient(ellipse 60% 70% at 50% 42%, rgba(12, 14, 16, .72), rgba(12, 14, 16, .3));
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 92%); mask-image: linear-gradient(180deg, #000 55%, transparent 92%); }
+.hero .wrap.hx__in { position: relative; z-index: 1; display: grid; justify-content: stretch; justify-items: center; align-items: center;
+  min-height: min(calc(100vw * 768 / 1366), 80svh); padding-top: calc(var(--header) + 32px); padding-bottom: clamp(120px, 14vw, 200px); }
+.hx__in > div { width: 100%; text-align: center; }
+.hx__label { display: inline-flex; align-items: center; justify-content: center; gap: 10px; color: #fff; font-size: 18px; font-weight: 600; margin-bottom: 18px; }
+.hx__label::before, .hx__label::after { content: ''; width: 36px; height: 2px; background: var(--red); flex: none; }
+.hx h1 { color: #fff; font-size: clamp(44px, 6vw, 88px); line-height: 1.02; letter-spacing: -0.035em; margin: 0 0 24px; }
+.hx h1 em { font-style: normal; color: #FF5A5F; }
+main p.hx__lead { color: #E3E6E8; font-size: 20px; max-width: 46ch; margin: 0 auto 28px; }
+.hx .btn-row { justify-content: center; gap: 14px; }
+.hx .btn { min-height: 52px; font-size: 17px; padding: 0 28px; }
+main p.hx__note { display: block; margin: 18px auto 0; color: #C9CED2; font-size: 16px; }
+.hx__note::before { content: ''; display: inline-block; vertical-align: middle; margin-right: 8px; width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; }
+@media (max-width: 860px) {
+  .hero .wrap.hx__in { min-height: 0; padding-bottom: 230px; }
+  .hx .hero__img::after { background: rgba(12, 14, 16, .55); }
+}
+
+/* ===== Home ideas from the reference template (owner approved) ===== */
+/* Two-colour headlines: key words in red */
+.hl-red { color: var(--red-ui); }
+.hl-red-lt { color: #FF6B6B; }
+/* Big faded words behind sections (Home) */
+.has-bgword { position: relative; overflow: hidden; }
+.has-bgword > .wrap { position: relative; z-index: 1; }
+.bgword { position: absolute; left: 50%; bottom: -0.18em; z-index: 0; transform: translateX(-50%); pointer-events: none; user-select: none;
+  font-size: clamp(120px, 19vw, 300px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; white-space: nowrap;
+  color: rgba(23, 27, 30, .045); text-transform: uppercase; }
+.site-footer.has-bgword .bgword { color: rgba(23, 27, 30, .05); bottom: -0.22em; }
+/* What We Do: cutting methods list on the left, photo + capacities on the right */
+.mx { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 4vw, 56px); align-items: stretch; }
+.mx__list { display: grid; gap: 12px; align-content: start; }
+.mx__item { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 22px 24px; text-align: left;
+  border: 1.5px solid var(--line); border-radius: var(--radius); background: #fff; color: var(--ink); font: inherit; cursor: pointer; transition: border-color .18s, background-color .18s; }
+.mx__item:hover { border-color: #C9CDD0; }
+.mx__item b { display: block; font-size: 21px; color: var(--ink); }
+.mx__item b + span { display: block; margin-top: 4px; font-size: 18px; color: var(--muted); }
+.mx__item i { font-style: normal; font-size: 22px; color: var(--muted); }
+.mx__item[aria-pressed="true"] { border-color: var(--red-ui); background: #FFF6F6; }
+.mx__item[aria-pressed="true"] i { color: var(--red-ui); }
+.mx__item:focus-visible { outline: 3px solid var(--red-ui); outline-offset: 2px; }
+.mx__views { position: relative; min-height: 460px; }
+.mx__view { position: absolute; inset: 0; border-radius: var(--radius); overflow: hidden; background: #222; }
+.mx__view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mx__cap { position: absolute; left: 20px; right: 20px; bottom: 20px; padding: 20px 24px; border-radius: var(--radius-sm); background: rgba(21, 25, 28, .88); color: #fff; }
+.mx__cap h3 { margin: 0 0 10px; font-size: 24px; color: #fff; }
+main p.mx__row { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding: 4px 0; font-size: 18px; color: #fff; }
+.mx__cap a { display: inline-block; margin-top: 12px; font-size: 18px; font-weight: 600; color: #FF8A8A; }
+@media (max-width: 860px) { .mx { grid-template-columns: minmax(0, 1fr); } .mx__views { min-height: 340px; order: -1; } }
+/* Recent Work: swipeable strip of cut-work photos */
+.section.work-sec { padding-top: 0; }
+.work { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
+.work:focus-visible { outline: 3px solid var(--red-ui); outline-offset: 4px; border-radius: var(--radius); }
+.work figure { flex: 0 0 clamp(240px, 26vw, 340px); margin: 0; scroll-snap-align: start; }
+.work img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); }
+.work figcaption { margin-top: 10px; font-size: 18px; color: var(--ink-2); }
+
+/* CTA box (all pages): text block uses the full width and sits in the middle; Enquire Now centred below */
+.cta__panel { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: center; gap: 32px; text-align: left; }
+.cta__panel > div { width: 100%; }
+.cta__panel .lead { max-width: none; }
+.cta__panel .btn { justify-self: center; }
+@media (min-width: 1100px) { .cta__panel h2 { white-space: nowrap; } }
+@media (min-width: 1200px) { .cta__panel .lead { white-space: nowrap; } }
+/* What We Do: caption sits under the photo (not over it) so the cutting itself stays visible */
+.mx__view { display: flex; flex-direction: column; background: #15191C; }
+.mx__view img { position: static; flex: 1 1 auto; min-height: 0; height: auto; object-position: center 72%; }
+.mx__cap { position: static; flex: none; border-radius: 0; background: #15191C; }
+#mx-laser img { object-position: center 60%; }
+#mx-oxy img { object-position: center 30%; }
+#mx-bandsaw img { object-position: center center; }
+/* Recent Work: one row of equal cards stepping up and down, running off both edges, swipeable */
+.work-sec .sec-head { justify-content: center; text-align: center; }
+.work-sec .sec-head > div { margin: 0 auto; }
+.zz { position: relative; z-index: 1; display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  margin: 8px calc(50% - 50vw) 0; padding: 0 max(16px, calc((100vw - var(--wrap)) / 2)) 40px; }
+.zz::-webkit-scrollbar { display: none; }
+.zz:focus-visible { outline: 3px solid var(--red-ui); outline-offset: -3px; }
+.zz figure { flex: 0 0 clamp(240px, 22vw, 320px); margin: 0; scroll-snap-align: center; }
+.zz figure:nth-child(even) { margin-top: 36px; }
+.zz img { display: block; width: 100%; aspect-ratio: 5 / 6; object-fit: cover; border-radius: var(--radius); }
+.zz figcaption { margin-top: 14px; font-size: 20px; font-weight: 600; color: var(--ink); }
+/* Recent Work: pictures only (owner's choice); captions kept for screen readers only */
+.zz figure { position: relative; }
+.zz figcaption { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* Contact hero: tall photo, so show the pipe ends rather than the shed wall (owner's choice) */
+body[data-page="contact"] .hx .hero__img img { object-position: center 62%; }
+/* About "Who Are We": heading left, three paragraphs right */
+/* Home Steel Shapes: description on one line on computers (owner's choice) */
+.sec-head > .shape-head { max-width: none; }
+.shape-head .lead { max-width: none; }
+@media (min-width: 1100px) { .shape-head .lead { white-space: nowrap; } }
+/* Steel Shapes header: headline and button share one row (button centred on the headline), description underneath */
+.sec-head:has(> .shape-head) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 24px; row-gap: 0; }
+.sec-head > .shape-head { display: contents; }
+.shape-head h2 { grid-column: 1; grid-row: 1; margin: 0; }
+.sec-head:has(> .shape-head) > .btn { grid-column: 2; grid-row: 1; margin-top: 0; }
+.shape-head .lead { grid-column: 1 / -1; grid-row: 2; }
+@media (max-width: 560px) {
+  .sec-head:has(> .shape-head) { grid-template-columns: minmax(0, 1fr); }
+  .sec-head:has(> .shape-head) > .btn { grid-column: 1; grid-row: 3; justify-self: start; margin-top: 20px; }
+}
+/* Recent Work on computers (owner's choice): one card centred, a full card either side and half a card
+   at each edge, so it's clear the row slides. Card width w = 25vw - gap puts the edge cards exactly half in view. */
+@media (min-width: 1024px) {
+  .zz { gap: 32px; }
+  .zz figure { flex-basis: calc(25vw - 32px); }
+  .zz figure:nth-child(even) { margin-top: clamp(36px, 3.4vw, 64px); }
+}
+
+/* ===== Home "What We Do" (owner's choice): four square photo cards, name + arrow on a dark fade at the
+   bottom, photo zooms in on hover. Each photo is positioned so the cutting sits above the name. ===== */
+.mxc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
+.mxc__card { position: relative; display: block; overflow: hidden; border-radius: var(--radius); aspect-ratio: 1 / 1; background: #15191C; color: #fff; text-decoration: none; isolation: isolate; }
+.mxc__card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.mxc__card::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(12, 14, 16, 0) 62%, rgba(12, 14, 16, .65) 82%, rgba(12, 14, 16, .9) 100%); }
+.mxc__card:hover img, .mxc__card:focus-visible img { transform: scale(1.08); }
+.mxc__card:focus-visible { outline: 3px solid var(--red-ui); outline-offset: 3px; }
+.mxc__body { position: absolute; left: 0; right: 0; bottom: 0; padding: 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.mxc__body h3 { color: #fff; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.2; margin: 0; }
+.mxc__arrow { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid rgba(255, 255, 255, .5); transition: background-color .25s, border-color .25s; }
+.mxc__arrow svg { width: 16px; height: 16px; }
+.mxc__card:hover .mxc__arrow, .mxc__card:focus-visible .mxc__arrow { background: var(--red); border-color: var(--red); }
+.mxc__card--laser img, .mxc__card--plasma img { object-position: center 100%; }
+.mxc__card--bandsaw img { object-position: center 45%; }
+.mxc__card--oxy img { object-position: center 35%; }
+@media (max-width: 1000px) { .mxc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .mxc { grid-template-columns: minmax(0, 1fr); } .mxc__card { aspect-ratio: 4 / 3; } }
+@media (prefers-reduced-motion: reduce) { .mxc__card img { transition: none; } .mxc__card:hover img { transform: none; } }
+
+/* Home Steel Shapes (owner's choice): square cards, name only, names lined up across a row */
+.pgrid[data-products="featured"] .pcard { aspect-ratio: 1 / 1; min-height: 0; padding: 22px; }
+.pgrid[data-products="featured"] .pcard__icon { flex: 1 1 auto; height: auto; min-height: 0; margin: 0 0 16px; }
+.pgrid[data-products="featured"] .pcard__icon .sa-icon { max-height: 100%; max-width: 80%; }
+.pgrid[data-products="featured"] .pcard__body { margin-top: 0; flex: none; min-height: 26px; justify-content: flex-end; }
+
+/* Home (owner's choice): description text matches the intro text, size and line spacing everywhere,
+   colour too on light backgrounds (hero and CTA keep their light text) */
+body[data-page="home"] main p.lead, body[data-page="home"] main .steps p:not(.step-note), body[data-page="home"] .touch .lead,
+body[data-page="home"] main p.hx__lead, body[data-page="home"] main .cta__panel .lead { font-size: clamp(20px, 1.8vw, 25px) !important; line-height: 1.55; }
+/* the longer CTA line can no longer stay on one line on Home */
+body[data-page="home"] main .cta__panel .lead { white-space: normal !important; }
+body[data-page="home"] main section:not(.cta) p.lead, body[data-page="home"] main .steps p:not(.step-note), body[data-page="home"] .touch .lead { color: var(--ink-2); }
+body[data-page="home"] main p.hx__lead { max-width: 40ch; }
+/* Home step titles a step above the 25px step text */
+body[data-page="home"] main .steps h3 { font-size: clamp(24px, 1.9vw, 28px); line-height: 1.25; }
+@media (min-width: 861px) and (max-width: 1200px) { body[data-page="home"] main .steps h3 { font-size: 22px; min-height: 2.5em; } }
+
+
+/* "Get directions" pop-up: Google Maps or Waze */
+.dir-opt__ico { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid !important; place-items: center; color: #fff; }
+.dir-opt__ico svg { width: 22px; height: 22px; }
+.dir-opt--g .dir-opt__ico { background: var(--red); }
+.dir-opt--w .dir-opt__ico { background: #1C8FD6; }
+.dir-opt:hover { border-color: var(--ink); }
+
+/* Store address: "Kawasan Perindustrian Balakong," stays on one line; slightly smaller on phones so it fits */
+@media (max-width: 480px) { :is(.touch__col, .store) dd:has(.nowrap) { font-size: 16px; } }
+@media (max-width: 350px) { :is(.touch__col, .store) dd .nowrap { white-space: normal; } }
+
+/* Home stats and Steel Shapes keep their desktop columns (3 and 4) on tablets and phones, scaled down */
+@media (max-width: 860px) {
+  body[data-page="home"] .pgrid[data-products="featured"] { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 2vw, 16px); }
+  .pgrid[data-products="featured"] .pcard { padding: clamp(8px, 2vw, 16px); border-radius: clamp(10px, 2vw, var(--radius)); }
+  .pgrid[data-products="featured"] .pcard__icon { margin-bottom: 4px; }
+  .pgrid[data-products="featured"] .pcard__icon .sa-icon { max-width: 90%; }
+  .pgrid[data-products="featured"] .pcard__body { min-height: 2.5em; }
+  .pgrid[data-products="featured"] .pcard__body b { font-size: clamp(10px, 2.2vw, 17px); line-height: 1.25; letter-spacing: -0.01em; }
+  .stats { gap: clamp(10px, 3vw, 28px); }
+  .stats__num { font-size: clamp(20px, 5.2vw, 40px); margin-bottom: 8px; }
+  .stats__t { font-size: clamp(13px, 2.6vw, 20px); line-height: 1.3; }
+  body[data-page="home"] main .stats__p { font-size: clamp(12px, 2.2vw, 16px) !important; line-height: 1.4; }
+}
+@media (max-width: 400px) { .pgrid[data-products="featured"] .pcard { padding: 6px 5px 8px; } }
+@media (max-width: 340px) { .pgrid[data-products="featured"] .pcard__body b { overflow-wrap: anywhere; hyphens: auto; } }
+
+/* Home "Recent Work" on tablets and phones: like desktop, the middle card is centred and the edge cards are cut in half */
+@media (max-width: 1023px) {
+  .zz { gap: 16px; }
+  .zz figure { flex-basis: calc(25vw - 16px); }
+  .zz figure:nth-child(even) { margin-top: 32px; }
+}
+@media (max-width: 560px) {
+  .zz { gap: 12px; }
+  .zz figure { flex-basis: calc(50vw - 12px); }
+  .zz figure:nth-child(even) { margin-top: 24px; }
+}
+
+/* Phone type scale (owner: every font was too big on phones). Prefixed with html body[data-page] so it beats the desktop overrides above. */
+@media (max-width: 560px) {
+  html body[data-page] .hero h1 { font-size: 34px !important; line-height: 1.12; }
+  html body[data-page] main h2.h-xl, html body[data-page] main h2.h-lg, html body[data-page] main .sec-head h2, html body[data-page] main .cta__panel h2 { font-size: 26px !important; line-height: 1.2; }
+  html body[data-page] main h2 { font-size: 22px; }
+  html body[data-page] main h3, html body[data-page] main .steps h3 { font-size: 19px !important; min-height: 0; }
+  html body[data-page] main .label, html body[data-page] main .label--lg { font-size: 16px !important; }
+  html body[data-page] main p, html body[data-page] main li, html body[data-page] main dd, html body[data-page] main dt,
+  html body[data-page] main .steps p:not(.step-note), html body[data-page] .touch :is(dt, dd, dd a, .touch__area, .open-status, .link, .hours dt, .hours dd) { font-size: 16px !important; }
+  html body[data-page] main dt { font-size: 14px !important; }
+  html body[data-page] main p.lead, html body[data-page] main p.hx__lead, html body[data-page] main .cta__panel p.lead, html body[data-page] .touch p.lead { font-size: 17px !important; line-height: 1.5; }
+  html body[data-page] main p.hx__note, html body[data-page] main p.step-note { font-size: 14px !important; }
+  html body[data-page] main .pgrid:not([data-products="featured"]) .pcard__body b, html body[data-page] main .ppcard__body b, html body[data-page] main .pd b { font-size: 16px !important; }
+}
+
+/* Steel Shapes on phones: 3 cards per row (owner's choice), bigger icons */
+@media (max-width: 560px) {
+  html body[data-page="home"] .pgrid[data-products="featured"] { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  html body[data-page="home"] .pgrid[data-products="featured"] .pcard { padding: 10px 10px 12px; }
+  html body[data-page="home"] .pgrid[data-products="featured"] .pcard__icon .sa-icon { max-width: 92%; }
+  html body[data-page="home"] .pgrid[data-products="featured"] .pcard__body b { font-size: 13px !important; overflow-wrap: normal; hyphens: manual; }
+}
+
+/* Steel Shapes on phones: names stay bottom-left; icon centred in the space above the name; last row centred */
+@media (max-width: 560px) {
+  html body[data-page="home"] .pgrid[data-products="featured"] { display: flex; flex-wrap: wrap; justify-content: center; }
+  html body[data-page="home"] .pgrid[data-products="featured"] .pcard { flex: 0 0 calc((100% - 20px) / 3); }
+  html body[data-page="home"] .pgrid[data-products="featured"] .pcard__icon { flex: 1 1 auto; margin: 0 0 6px !important; }
+  html body[data-page="home"] .pgrid[data-products="featured"] .pcard__body { flex: none; height: 32.5px; min-height: 0 !important; justify-content: flex-end; }
+}
+
+/* Home "3 Simple Steps" when stacked (tablet/phone): smaller number bubble with the title beside it; text below at full width */
+@media (max-width: 860px) {
+  .steps--3 li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: center; }
+  .steps--3 li::before { width: 36px !important; height: 36px !important; font-size: 16px !important; margin: 0 !important; }
+  .steps--3 li > h3 { margin: 0 !important; }
+  .steps--3 li > p { grid-column: 1 / -1; }
+  .steps--3 li > p:first-of-type { margin-top: 12px; }
+}
+
+/* Phone header: smaller logo and company name */
+@media (max-width: 560px) {
+  .site-header .brand { gap: 8px; }
+  .site-header .brand img { width: 32px; }
+  .site-header .brand__text b { font-size: 14px; }
+  .site-header .brand__text small { font-size: 13px; margin-top: 1px; }
+}
+
+/* Phone hero buttons: smaller, sized to their words, centred */
+@media (max-width: 560px) {
+  .hx .btn-row { gap: 10px; flex-direction: column; align-items: center; }
+  .hx .btn-row .btn { min-width: 200px; }
+  .hx .btn-row .btn { flex: 0 0 auto; min-height: 44px; padding: 0 20px; font-size: 15px; }
+}
+
+/* Phone heroes: shorter photo so the next section peeks in above the fold */
+@media (max-width: 560px) {
+  .hero .wrap.hx__in { padding-bottom: 90px; }
+  .hx .hero__img img { -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, #000 70%, transparent 100%); }
+}
+
+/* Phone type scale, one step smaller (owner: still too big) */
+@media (max-width: 560px) {
+  html body[data-page] .hero h1 { font-size: 30px !important; }
+  html body[data-page] main h2.h-xl, html body[data-page] main h2.h-lg, html body[data-page] main .sec-head h2, html body[data-page] main .cta__panel h2 { font-size: 23px !important; }
+  html body[data-page] main h2 { font-size: 20px; }
+  html body[data-page] main h3, html body[data-page] main .steps h3 { font-size: 17px !important; }
+  html body[data-page] main .label, html body[data-page] main .label--lg { font-size: 14px !important; }
+  html body[data-page] main p, html body[data-page] main li, html body[data-page] main dd,
+  html body[data-page] main .steps p:not(.step-note), html body[data-page] .touch :is(dd, dd a, .touch__area, .open-status, .link, .hours dt, .hours dd) { font-size: 15px !important; }
+  html body[data-page] main dt, html body[data-page] .touch dt { font-size: 13px !important; }
+  html body[data-page] main p.lead, html body[data-page] main p.hx__lead, html body[data-page] main .cta__panel p.lead, html body[data-page] .touch p.lead { font-size: 15px !important; }
+  html body[data-page] main p.hx__note, html body[data-page] main p.step-note { font-size: 13px !important; }
+  html body[data-page] main .pgrid:not([data-products="featured"]) .pcard__body b, html body[data-page] main .ppcard__body b, html body[data-page] main .pd b { font-size: 15px !important; }
+  .stats__num { font-size: 18px; }
+  .stats__t { font-size: 12px; }
+}
+
+/* Tablet and phone WhatsApp bubble: smaller circle, same 30px icon (desktop keeps 58px) */
+@media (max-width: 1024px) { .wa-fab { width: 48px; height: 48px; } }
+
+/* Phone: photo-and-text sections use a shorter, wider photo */
+@media (max-width: 560px) { .split__img img { aspect-ratio: 4 / 3 !important; height: auto; } }
+
+/* Phone: Home wholesale section (grey) is tighter top and bottom */
+@media (max-width: 560px) {
+  body[data-page="home"] .section--plate:has(.split) { padding-top: 32px; padding-bottom: 32px; }
+  body[data-page="home"] .section--plate .split { row-gap: 24px; }
+}
+
+/* Phone: Home wholesale button smaller and centred, like the hero buttons */
+@media (max-width: 560px) {
+  body[data-page="home"] .split .btn-row { justify-content: center; }
+  body[data-page="home"] .split .btn-row .btn { flex: 0 0 auto; min-width: 200px; min-height: 44px; padding: 0 20px; font-size: 15px; }
+}
+
+/* Phone: Steel Shapes button stays on the right, in line with the headline, and smaller */
+@media (max-width: 560px) {
+  .sec-head:has(> .shape-head) { grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; }
+  .sec-head:has(> .shape-head) > .btn { grid-column: 2; grid-row: 1; justify-self: end; margin-top: 0; min-height: 36px; padding: 0 14px; font-size: 13px; }
+}
+
+/* Phone footer: smaller logo, text and spacing */
+@media (max-width: 560px) {
+  .site-footer { font-size: 13px; }
+  .site-footer .footer-grid { gap: 20px 16px; padding-top: 32px; padding-bottom: 24px; }
+  .site-footer .brand { gap: 8px; }
+  .site-footer .brand img { width: 32px; }
+  .site-footer .brand__text b { font-size: 14px; }
+  .site-footer .brand__text small { font-size: 13px; margin-top: 1px; }
+  .site-footer .footer-brand p { margin-top: 10px; }
+  .site-footer h4 { font-size: 13px; margin-bottom: 8px; }
+  .site-footer .footer-links li { margin-bottom: 4px; }
+  .site-footer .footer-hours dl { font-size: 13px; gap: 6px; }
+  .site-footer .footer-base { font-size: 12px; padding-top: 12px; padding-bottom: 20px; }
+  .site-footer.has-bgword .bgword { font-size: 80px; }
+}
+
+/* Phone: smaller Call / Get directions buttons on the Contact store cards */
+@media (max-width: 560px) {
+  .store__actions { gap: 8px; }
+  .store__actions .btn { min-height: 36px; padding: 0 14px; font-size: 13px; gap: 6px; }
+  .store__actions .btn .ico { width: 16px; height: 16px; }
+}
+
+/* Products page "Find It by Shape": 4 per row on tablets and phones, so the 16 shapes sit in 4 even rows */
+@media (max-width: 1024px) {
+  .shapes { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 10px; }
+}
+@media (max-width: 560px) {
+  .shapes { gap: 18px 4px; }
+  .shape { padding: 4px 2px; gap: 6px; }
+  .shape__icon { height: 48px; }
+  html body[data-page] main .shape__name { font-size: 12px !important; line-height: 1.3; }
+}
+
+/* Products catalogue: the three plate photos fill their square (the plates already run off the photo's edges,
+   so trimming top and bottom loses nothing); each is positioned so the plate's front corner stays in view */
+.ppcard__img img:is([src*="mild-steel-plate"], [src*="checkered-plate"], [src*="stainless-steel-plate"]) { object-fit: cover; }
+.ppcard__img img[src*="mild-steel-plate"] { object-position: center 64%; }
+.ppcard__img img[src*="checkered-plate"] { object-position: center 100%; }
+.ppcard__img img[src*="stainless-steel-plate"] { object-position: center 85%; }
+
+/* Product page photo: square, like the catalogue cards (bars/pipes use framed crops; plates fill the box) */
+.pd__main { aspect-ratio: 1 / 1; }
+.pd__main img:is([src*="mild-steel-plate"], [src*="checkered-plate"], [src*="stainless-steel-plate"]) { object-fit: cover; }
+.pd__main img[src*="mild-steel-plate"] { object-position: center 64%; }
+.pd__main img[src*="checkered-plate"] { object-position: center 100%; }
+.pd__main img[src*="stainless-steel-plate"] { object-position: center 85%; }
+
+/* Products page: category tabs under the hero (text tabs, red underline on the active one; no counts) */
+.cat-tabs-sec { padding: clamp(32px, 4vw, 52px) 0 0; }
+.filter--tabs { margin: 0; gap: clamp(20px, 3.2vw, 52px); justify-content: center; }
+.filter--tabs button { min-height: 0; padding: 8px 0; border: 0; border-radius: 0; background: none; color: #7A8085;
+  font-size: clamp(20px, 1.9vw, 28px); font-weight: 500; position: relative; transition: color .2s; }
+.filter--tabs button::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--red); transform: scaleX(0); transition: transform .25s; }
+.filter--tabs button:hover { color: var(--ink); }
+.filter--tabs button[aria-pressed="true"] { color: var(--ink); background: none; border: 0; }
+.filter--tabs button[aria-pressed="true"]::after { transform: scaleX(1); }
+.filter--tabs button:focus-visible { outline: 2px solid var(--red-ui); outline-offset: 4px; }
+.shapes-sec { padding-top: clamp(36px, 5vw, 64px) !important; }
+@media (prefers-reduced-motion: reduce) { .filter--tabs button::after { transition: none; } }
+@media (max-width: 560px) {
+  .cat-tabs-sec { padding-top: 24px; }
+  .filter--tabs { gap: 8px 18px; }
+  .filter--tabs button { font-size: 16px; padding: 6px 0; }
+}
+.cat-tabs-sec { padding-bottom: clamp(24px, 3vw, 36px); }
+/* a single category: the products follow the tabs closely (no "Find It by Shape" in between) */
+main:has(.shapes-sec[hidden]) .section--plate { padding-top: clamp(32px, 4vw, 48px); }
+main:has(.shapes-sec[hidden]) .cat-block { margin-top: 0; }
+@media (max-width: 420px) { .filter--tabs { gap: 8px 13px; } .filter--tabs button { font-size: 15px; } }
+@media (max-width: 350px) { .filter--tabs { gap: 8px 10px; } .filter--tabs button { font-size: 13.5px; } }
+
+/* Heroes (all pages): height follows the content instead of ~80% of the screen, so the next section shows on the first screen */
+@media (min-width: 561px) {
+  .hero .wrap.hx__in { min-height: 0 !important; padding-top: calc(var(--header) + clamp(40px, 5vw, 72px)); padding-bottom: clamp(100px, 9vw, 140px); }
+}
+
+/* Products page "Find It by Shape" on computers: 8 per row, so the 16 shapes sit in two even rows */
+@media (min-width: 1025px) { .shapes { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+
+/* "How to Measure": size example under the text, e.g. Thickness mm × Length mm × Width mm */
+.measure__eg { margin: 14px 0 0; padding: 12px 16px; background: #fff; border-left: 3px solid var(--red); border-radius: var(--radius-sm); color: var(--ink-2); font-size: 17px; line-height: 1.6; }
+.measure__eg b { color: var(--ink); font-weight: 600; }
+html body[data-page] main p.measure__eg { font-size: 17px !important; }
+@media (max-width: 560px) { html body[data-page] main p.measure__eg { font-size: 14px !important; } }
+
+/* Phones: every content pill button is compact and centred (like Home's "Ask About Wholesale"):
+   sized to its words, 44px tall, 15px text. Small buttons (Call / Get Directions, Explore All Products) keep their own size. */
+@media (max-width: 560px) {
+  html body[data-page] :is(main, .cta) .btn:not(.btn--sm):not(.sec-head > .btn) { flex: 0 0 auto; width: auto; min-height: 44px; padding: 0 20px; font-size: 15px; }
+  html body[data-page] main .btn-row { justify-content: center; }
+  html body[data-page] main .sec-head > .btn:not(.btn--sm) { align-self: center; min-height: 44px; padding: 0 20px; font-size: 15px; }
+  body[data-page] .sec-head:has(> .shape-head) > .btn { min-height: 36px; padding: 0 14px; font-size: 13px; }
+  .pd__actions { align-items: center; text-align: center; }
+  .form .btn { display: flex; width: auto; margin-left: auto; margin-right: auto; }
+}
+@media (max-width: 560px) {
+  html body[data-page] main .sec-head:has(> .shape-head) > .btn { align-self: auto; min-height: 36px; padding: 0 14px; font-size: 13px; }
+  .pd__actions { justify-content: center; }
+  html body[data-page] main .sec-head > .btn:not(.btn--sm) { justify-self: center; margin-left: auto; margin-right: auto; }
+  html body[data-page] main .sec-head:has(> .shape-head) > .btn { justify-self: end; margin-left: 0; margin-right: 0; }
+}
+
+
+/* Cutting Services spec boxes: "What It Cuts" as a short bullet list (red dots) */
+.svc__list { list-style: none; margin: 2px 0 0; padding: 0; display: grid; gap: 4px; }
+.svc__list li { position: relative; padding-left: 18px; }
+.svc__list li::before { content: ''; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+.svc__spec .svc__spec-wide { grid-column: 1 / -1; }
+/* Phones: in the cutting spec boxes the value stays bigger than its small material / note line */
+@media (max-width: 560px) {
+  html body[data-page] main .svc__spec dd { font-size: 18px !important; }
+  html body[data-page] main .svc__spec dd small { font-size: 13px !important; }
+  html body[data-page] main .svc__spec .svc__list li { font-size: 16px !important; }
+}
+
+/* Phones: cutting spec boxes stay two per row and compact, so they don't push the page down */
+@media (max-width: 560px) {
+  html body[data-page] main .svc__spec { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
+  html body[data-page] main .svc__spec div { padding: 10px 12px; }
+  html body[data-page] main .svc__spec dt { font-size: 12px !important; margin-bottom: 2px; }
+  html body[data-page] main .svc__spec dd { font-size: 16px !important; line-height: 1.25; }
+  html body[data-page] main .svc__spec dd small { font-size: 12px !important; margin-top: 2px; }
+  html body[data-page] main .svc__spec .svc__list { gap: 2px; }
+  html body[data-page] main .svc__spec .svc__list li { font-size: 15px !important; padding-left: 14px; }
+  html body[data-page] main .svc__spec .svc__list li::before { width: 6px; height: 6px; }
+}
+
+/* Cutting Services: one card per material (Mild Steel / SS304) with its capacity and tolerance */
+html body[data-page] main .svc__spec .svc__mat dt { color: var(--ink); font-size: 16px !important; font-weight: 700; margin: 0 0 8px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+html body[data-page] main .svc__spec .svc__mat dd { display: grid; gap: 1px; margin: 0; font-size: 20px !important; font-weight: 700; line-height: 1.25; }
+html body[data-page] main .svc__spec .svc__mat dd + dd { margin-top: 10px; }
+html body[data-page] main .svc__spec .svc__mat dd span { font-size: 13px; font-weight: 500; color: var(--muted); }
+@media (max-width: 560px) {
+  html body[data-page] main .svc__spec .svc__mat dt { font-size: 14px !important; margin-bottom: 6px; padding-bottom: 6px; }
+  html body[data-page] main .svc__spec .svc__mat dd { font-size: 15px !important; }
+  html body[data-page] main .svc__spec .svc__mat dd + dd { margin-top: 6px; }
+  html body[data-page] main .svc__spec .svc__mat dd span { font-size: 12px; }
+}
+/* material title is the largest text in each card; the figures sit a step below it */
+html body[data-page] main .svc__spec .svc__mat dt { font-size: 18px !important; }
+html body[data-page] main .svc__spec .svc__mat dd { font-size: 16px !important; }
+@media (max-width: 560px) {
+  html body[data-page] main .svc__spec .svc__mat dt { font-size: 15px !important; }
+  html body[data-page] main .svc__spec .svc__mat dd { font-size: 14px !important; }
+}
+/* bold keywords in the cutting method descriptions */
+.svc p b { font-weight: 600; color: var(--ink); }
+/* cutting method descriptions a touch lighter, so the bold keywords stand out */
+html body[data-page] main .svc p { color: #555D64; }
+html body[data-page] main .svc p b { color: var(--ink); }
+
+/* Cutting Services "Custom Cutting": the same swipeable work row as Home's Recent Work, under the steps */
+.custom-sec { overflow: hidden; }
+.zz--svc { margin-top: clamp(36px, 5vw, 64px); }
+.methods-label { display: block; margin-bottom: clamp(20px, 3vw, 36px); }
+
+/* Bandsaw's Tolerance card uses the same text sizes as the material cards */
+html body[data-page] main #bandsaw .svc__spec dt { font-size: 13px !important; color: var(--muted); font-weight: 500; margin-bottom: 1px; }
+html body[data-page] main #bandsaw .svc__spec dd { font-size: 16px !important; line-height: 1.25; }
+html body[data-page] main #bandsaw .svc__spec dd small { font-size: 13px !important; margin-top: 4px; font-weight: 500; }
+@media (max-width: 560px) {
+  html body[data-page] main #bandsaw .svc__spec dt { font-size: 12px !important; }
+  html body[data-page] main #bandsaw .svc__spec dd { font-size: 14px !important; }
+  html body[data-page] main #bandsaw .svc__spec dd small { font-size: 12px !important; }
+}
+/* Cutting Services guide: "Still unsure?…" on one line on computers */
+html body[data-page] main p.guide-unsure { max-width: none; }
+@media (min-width: 1100px) { html body[data-page] main p.guide-unsure { white-space: nowrap; } }
+/* bandsaw "What It Cuts" list matches the figure size of the other cards */
+html body[data-page] main #bandsaw .svc__spec .svc__list li { font-size: 16px !important; }
+@media (max-width: 560px) { html body[data-page] main #bandsaw .svc__spec .svc__list li { font-size: 14px !important; } }
+
+/* Cutting Services: plasma photo zoomed in on the torch and sparks (owner's request) */
+#plasma .svc__img { overflow: hidden; border-radius: var(--radius); }
+#plasma .svc__img img { transform: scale(1.4); transform-origin: 42% 64%; }
+#plasma .svc__img { width: 100%; max-width: 460px; justify-self: center; margin-left: auto; margin-right: auto; align-self: center; }
+/* cutting spec card labels (Cutting Capacity / Tolerance / What It Cuts) two sizes bigger */
+html body[data-page] main .svc__spec .svc__mat dd span, html body[data-page] main #bandsaw .svc__spec dt { font-size: 15px !important; }
+@media (max-width: 560px) {
+  html body[data-page] main .svc__spec .svc__mat dd span, html body[data-page] main #bandsaw .svc__spec dt { font-size: 14px !important; }
+}
+@media (max-width: 560px) {
+  html body[data-page] main .svc__spec .svc__mat dt { font-size: 16px !important; }
+  html body[data-page] main .svc__spec .svc__mat dd, html body[data-page] main #bandsaw .svc__spec dd, html body[data-page] main #bandsaw .svc__spec .svc__list li { font-size: 15px !important; }
+}
+
+/* Cutting Services body text uses the same size as Home's (owner's request) */
+@media (min-width: 561px) {
+  body[data-page="services"] main :is(.svc p, p.hx__lead, #custom p.lead, #custom .steps p, p.guide-unsure) { font-size: clamp(20px, 1.8vw, 25px) !important; line-height: 1.55; }
+}
+
+/* Cutting Services cards scale up with the bigger body text (computers and tablets; phones keep their tuned sizes) */
+@media (min-width: 561px) {
+  html body[data-page] main .svc__spec .svc__mat dt { font-size: clamp(18px, 1.5vw, 22px) !important; }
+  html body[data-page] main .svc__spec .svc__mat dd,
+  html body[data-page] main #bandsaw .svc__spec dd,
+  html body[data-page] main #bandsaw .svc__spec .svc__list li { font-size: clamp(16px, 1.35vw, 20px) !important; }
+  html body[data-page] main .svc__spec .svc__mat dd span,
+  html body[data-page] main #bandsaw .svc__spec dt { font-size: clamp(15px, 1.1vw, 16px) !important; }
+  html body[data-page] main #bandsaw .svc__spec dd small { font-size: clamp(13px, 1vw, 15px) !important; }
+  html body[data-page] main .svc__spec > div { padding: clamp(16px, 1.4vw, 22px) clamp(18px, 1.5vw, 24px); }
+  body[data-page="services"] main .guide__col h3 { font-size: clamp(20px, 1.7vw, 24px) !important; }
+  body[data-page="services"] main .guide__col :is(p, li) { font-size: clamp(18px, 1.4vw, 20px) !important; }
+}
+
+/* Cutting Services guide: every icon gets the same height, so the method names and lists line up */
+.guide__icon { height: 80px; display: flex; align-items: flex-end; }
+.guide__icon svg { max-height: 100%; width: auto; max-width: 100%; }
+
+/* Top bar: bigger links and quote button (owner: too small) */
+html body .site-header .nav a { font-size: clamp(15px, 1.25vw, 18px); }
+html body .site-header .header-actions .btn { font-size: 16px; min-height: 44px; padding: 0 22px; }
+
+/* Cutting Services: tab row under the hero (same look as the Products tabs) */
+.svc-tabs-sec + .section { padding-top: clamp(28px, 3.5vw, 44px); }
+#methods .svc[hidden] + .svc, #methods .methods-label + .svc { border-top: 0; }
+@media (max-width: 560px) { .svc-tabs-sec .filter--tabs { gap: 6px 16px; } }
+
+/* Cutting Services "Custom Cutting" header: label, then headline with the button on its right, then the text at full width */
+.custom-head { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: center; }
+.custom-head > div { display: contents; }
+.custom-head .label { grid-column: 1 / -1; grid-row: 1; }
+.custom-head h2 { grid-column: 1; grid-row: 2; margin: 0; }
+html body[data-page] main .custom-head > .btn { grid-column: 2; grid-row: 2; align-self: center; justify-self: end; margin: 0; }
+html body[data-page] main .custom-head p.lead { grid-column: 1 / -1; grid-row: 3; max-width: none; margin-top: 16px; }
+@media (max-width: 560px) {
+  .custom-head { grid-template-columns: minmax(0, 1fr); }
+  html body[data-page] main .custom-head > .btn { grid-column: 1; grid-row: 4; justify-self: center; margin-top: 18px; }
+}
+
+/* About body text uses Home's size (owner's request); phones already match at 15px */
+@media (min-width: 561px) {
+  body[data-page="about"] main :is(p.lead, .why p, p.steeltip),
+  body[data-page="about"] .cta .cta__panel p.lead { font-size: clamp(20px, 1.8vw, 25px) !important; line-height: 1.55; }
+  body[data-page="about"] .cta .cta__panel p.lead { white-space: normal; }
+  /* card titles stay larger than their text (About "Why Choose Us", Cutting Services "Custom Cutting" steps) */
+  body[data-page="about"] main .why h3, body[data-page="services"] main #custom .steps h3 { font-size: clamp(22px, 1.9vw, 28px) !important; line-height: 1.25; }
+}
+html body[data-page="about"] main p.steeltip { max-width: none; }
+
+/* About opening story: fixed darkened photo, text scrolls over it (owner's choice; text must stay big and readable) */
+.story { position: relative; background: #1b1d20; color: #fff; }
+.story__img { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.story__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; display: block; }
+.story__img::after { content: ""; position: absolute; inset: 0; background: rgba(18, 20, 23, .78); }
+.story__in { position: relative; margin-top: -100vh; padding-top: 19vh; padding-bottom: 18vh; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 20vh; }
+html body[data-page="about"] main .story h1 { grid-column: 1 / 13; margin: 0; max-width: none; color: #fff; font-size: clamp(38px, 6.2vw, 104px) !important; line-height: 1.1; font-weight: 600; letter-spacing: -.025em; }
+.story h1 em { display: block; font-style: normal; color: #FF5A5F; }
+html body[data-page="about"] main .story p { margin: 0; max-width: none; text-wrap: pretty; color: #fff; font-weight: 500; font-size: clamp(26px, 2.3vw, 36px) !important; line-height: 1.5 !important; }
+.story__r { grid-column: 6 / 13; padding-right: 56px; }
+.story__l { grid-column: 1 / 8; }
+@media (max-width: 1024px) {
+  .story__r, .story__l { grid-column: 1 / 13; }
+  .story__r { padding-left: 24%; padding-right: 24px; }
+  .story__l { padding-right: 14%; }
+}
+@media (max-width: 560px) {
+  .story__in { row-gap: 14vh; }
+  .story__r, .story__l { padding: 0; }
+  html body[data-page="about"] main .story h1 { font-size: clamp(27px, 9vw, 34px) !important; }
+  html body[data-page="about"] main .story p { font-size: 19px !important; line-height: 1.6 !important; }
+}
+
+/* About "Know Your Steel": educational explainers, no cards and no comparison (owner's choice) */
+.learn { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
+.learn + .learn { margin-top: clamp(88px, 48px + 9vw, 190px); } /* big gap: two different steels (owner) */
+.learn--rev { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.learn--rev .learn__img { order: 2; }
+.learn__img img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 62%; border-radius: var(--radius); }
+html body[data-page="about"] main .learn h3 { margin: 0 0 14px; font-size: clamp(28px, 2.8vw, 40px); line-height: 1.2; letter-spacing: -.02em; }
+html body[data-page="about"] main .learn h4 { margin: 22px 0 4px; font-size: clamp(20px, 1.8vw, 25px); font-weight: 600; line-height: 1.4; color: var(--red-ui); }
+html body[data-page="about"] main .learn p { margin: 0; max-width: none; font-size: clamp(20px, 1.8vw, 25px) !important; line-height: 1.55; color: var(--ink-2); text-wrap: pretty; }
+@media (max-width: 700px) {
+  .learn, .learn--rev { grid-template-columns: minmax(0, 1fr); }
+  .learn--rev .learn__img { order: 0; }
+  .learn__img img { aspect-ratio: 4 / 3; object-position: 50% 68%; }
+}
+@media (max-width: 560px) {
+  html body[data-page="about"] main .learn h3 { font-size: 20px !important; margin-bottom: 8px; }
+  html body[data-page="about"] main .learn h4 { font-size: 16px; margin: 14px 0 2px; }
+  html body[data-page="about"] main .learn p { font-size: 15px !important; }
+}
+html body[data-page="about"] main #steel :is(.sec-head > div, p.lead) { max-width: none; }
+@media (min-width: 701px) and (max-width: 1024px) { .learn { align-items: start; gap: 36px; } }
+@media (min-width: 701px) { main .learn ~ p.steeltip { margin-top: 48px; } }
+
+/* Mild steel: Different Forms, Different Applications (no cards) */
+.forms { grid-column: 1 / -1; order: 3; }
+html body[data-page="about"] main .forms h4.forms__h { margin: 0 0 8px; font-size: clamp(24px, 2.3vw, 33px); line-height: 1.25; letter-spacing: -.02em; color: var(--ink); }
+.forms__list { list-style: none; margin: clamp(24px, 3vw, 40px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3.2vw, 48px) clamp(28px, 4vw, 64px); }
+.forms__ico { display: flex; align-items: flex-end; width: 120px; height: 84px; margin-bottom: 14px; }
+.forms__ico svg { width: 100%; height: 100%; display: block; }
+html body[data-page="about"] main .forms h5 { margin: 0 0 4px; font-size: clamp(22px, 1.9vw, 28px); font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
+@media (max-width: 1024px) { .forms__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  html body[data-page="about"] main .forms h4.forms__h { font-size: 18px; }
+  .forms__list { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 18px; }
+  .forms__list li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 16px; align-items: center; }
+  .forms__ico { width: 76px; height: 56px; margin: 0; }
+  html body[data-page="about"] main .forms h5 { font-size: 16px; margin: 0; }
+}
+
+/* About "Why Choose Us" headline on one line (owner's choice; phones wrap) */
+.why-sec .sec-head > div { max-width: none; }
+@media (min-width: 701px) { html body[data-page="about"] main .why-sec h2 { max-width: none; white-space: nowrap; font-size: clamp(28px, 3.8vw, 48px); } }
+
+/* Product page: description and quote button first, then spec / grade / type cards and bullet-point applications (owner's choice) */
+html body[data-page] main p.pd__desc { margin: 0 0 26px; font-size: clamp(18px, 1.5vw, 21px) !important; line-height: 1.6; color: var(--ink-2); }
+.pd__info .pd__alt { margin-bottom: 18px; }
+.pd__specs { padding-top: 0; }
+.pd__specs h2.h-lg { margin-bottom: 28px; }
+.gcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.gcards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gcards--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.gcard { background: var(--plate-100); border-radius: var(--radius); padding: clamp(22px, 2.1vw, 32px); }
+html body[data-page] main .gcard h3 { margin: 0 0 4px; font-size: clamp(24px, 2.1vw, 30px); }
+.gcard__tech { display: block; font-size: 18px; font-weight: 600; color: var(--red-ui); }
+.gcard__spec { margin: 16px 0; }
+.gcard__spec div { display: grid; grid-template-columns: 8.2em minmax(0, 1fr); gap: 14px; padding: 10px 0; border-top: 1px solid var(--line); }
+html body[data-page] main .gcard__spec :is(dt, dd) { margin: 0; font-size: clamp(16px, 1.3vw, 18px); }
+.gcards--2 .gcard__spec div { grid-template-columns: 10em minmax(0, 1fr); }
+.gcard__spec dt { color: var(--muted); }
+.gcard__spec dd { font-weight: 600; }
+html body[data-page] main .gcard p { margin: 0; font-size: clamp(16px, 1.3vw, 18px) !important; line-height: 1.6; color: var(--ink-2); }
+html body[data-page] main .gcard h4 { margin: 20px 0 10px; font-size: 18px; color: var(--red-ui); }
+.gcard--fact span { display: block; margin-bottom: 6px; font-size: 18px; font-weight: 600; color: var(--red-ui); }
+.gcard--fact strong { display: block; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.3; letter-spacing: -.01em; overflow-wrap: break-word; }
+.points { list-style: none; margin: 0; padding: 0; columns: 4 200px; column-gap: 40px; }
+.points li { position: relative; padding: 5px 0 5px 22px; break-inside: avoid; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; color: var(--ink-2); }
+.points li::first-letter { text-transform: uppercase; }
+.points li::before { content: ""; position: absolute; left: 0; top: calc(5px + .725em - 4px); width: 8px; height: 8px; border-radius: 50%; background: var(--red-ui); }
+.gcard .points { columns: 2 180px; column-gap: 24px; }
+.gcard .points li { font-size: clamp(16px, 1.3vw, 18px); }
+html body[data-page] main h2.pd__apps { margin: clamp(32px, 4vw, 52px) 0 14px; font-size: clamp(24px, 2.2vw, 32px); }
+.pd__cut { display: inline-block; margin-top: 28px; }
+@media (max-width: 1024px) {
+  .gcards, .gcards--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gcards:not(:has(.gcard--fact)) { grid-template-columns: minmax(0, 1fr); }
+  .gcards:has(.gcard--fact:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  html body[data-page] main p.pd__desc { font-size: 15px !important; margin-bottom: 20px; }
+  .pd__specs h2.h-lg { margin-bottom: 16px; }
+  .gcards, .gcards--4, .gcards:has(.gcard--fact:nth-child(3):last-child) { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .gcard { padding: 18px; }
+  .gcard--fact { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 14px 16px; }
+  .gcard--fact span { margin: 0; font-size: 14px; }
+  .gcard--fact strong { font-size: 16px; }
+  html body[data-page] main .gcard h3 { font-size: 20px !important; }
+  .gcard__tech { font-size: 15px; }
+  .gcards--2 .gcard__spec div { grid-template-columns: 8em minmax(0, 1fr); }
+  html body[data-page] main .gcard__spec :is(dt, dd), html body[data-page] main .gcard p { font-size: 15px !important; }
+  html body[data-page] main .gcard h4 { font-size: 15px; margin: 14px 0 6px; }
+  .points, .gcard .points { columns: 2; column-gap: 16px; }
+  .points li, .gcard .points li { font-size: 15px; padding: 3px 0 3px 16px; }
+  .points li::before { width: 6px; height: 6px; top: calc(3px + .725em - 3px); }
+  html body[data-page] main h2.pd__apps { font-size: 20px; }
+}
+
+/* Round bar: photo in each type card, names beside the two small photos */
+.gcard { --gp: clamp(22px, 2.1vw, 32px); overflow: hidden; }
+.gcard__img { margin: calc(-1 * var(--gp)) calc(-1 * var(--gp)) 22px; background: var(--photo-bg); }
+.gcard__img img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 64%; }
+.pd__thumbs button:has(span) { display: flex; align-items: center; gap: 12px; width: auto; height: auto; padding-right: 16px; font: 600 16px/1.3 var(--f); color: var(--ink); text-align: left; }
+.pd__thumbs button:has(span) img { width: 76px; height: 76px; flex: none; }
+@media (max-width: 560px) {
+  .gcard { --gp: 18px; }
+  .gcard__img { margin-bottom: 14px; }
+  .pd__thumbs button:has(span) { flex: 1; gap: 8px; padding-right: 10px; font-size: 13px; }
+  .pd__thumbs button:has(span) img { width: 56px; height: 56px; }
+}
+
+/* Recent Work drifts continuously, so it doesn't snap card to card (owner: "too rigid") */
+.zz.zz--drift { scroll-snap-type: none; scroll-behavior: auto; }
+
+/* Products hero: title only (owner's request). The photo keeps the height it had with the text
+   under the title, and the title sits centred: the removed text's height is split above and below. */
+body[data-page="products"] .hx h1 { margin-bottom: 0; }
+body[data-page="products"] .hx__in > div { padding: 71px 0; }
+@media (min-width: 561px) {
+  body[data-page="products"] .hx__in > div { padding: calc((4.65 * clamp(20px, 1.8vw, 25px) + 52px) / 2) 0; }
+}
+
+/* Cutting Services hero: the text's first sentence was removed (owner's request). The photo keeps
+   its height: the line saved is split above and below, so everything stays centred. */
+body[data-page="services"] .hx__in > div { padding: 22.5px 0; }
+@media (min-width: 561px) {
+  body[data-page="services"] .hx__in > div { padding: calc(0.775 * clamp(20px, 1.8vw, 25px)) 0; }
+}
+body[data-page="services"] main p.hx__lead { text-wrap: balance; }
